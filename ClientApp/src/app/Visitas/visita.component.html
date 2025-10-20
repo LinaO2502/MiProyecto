@@ -1,0 +1,34 @@
+<h2>Registrar Visita</h2>
+
+<form (ngSubmit)="registrarVisita()" #formVisita="ngForm">
+  <div class="form-group">
+    <label>Paciente ID:</label>
+    <input type="number" class="form-control" [(ngModel)]="visita.PacienteId" name="pacienteId" required>
+  </div>
+
+  <div class="form-group">
+    <label>Médico ID:</label>
+    <input type="number" class="form-control" [(ngModel)]="visita.MedicoId" name="medicoId" required>
+  </div>
+
+  <div class="form-group">
+    <label>Fecha de Visita:</label>
+    <input type="datetime-local" class="form-control" [(ngModel)]="visita.FechaVisita" name="fechaVisita" required>
+  </div>
+
+  <div class="form-group">
+    <label>Diagnóstico:</label>
+    <textarea class="form-control" [(ngModel)]="visita.Diagnostico" name="diagnostico" required></textarea>
+  </div>
+
+  <div class="form-group">
+    <label>Tratamiento:</label>
+    <textarea class="form-control" [(ngModel)]="visita.Tratamiento" name="tratamiento" required></textarea>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Registrar</button>
+</form>
+
+<div *ngIf="mensaje" class="alert alert-info mt-3">
+  {{ mensaje }}
+</div>
